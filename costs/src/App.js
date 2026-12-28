@@ -4,29 +4,27 @@ import Prompts from './components/pages/Prompts'
 import Aulas from './components/pages/Aulas'
 import Negocios from './components/pages/Negocios'
 
+import Container from './components/layout/Container'
+
 function App() {
   return (
     <Router>
       <div>
-        <link to="/">Home</link>
-        <link to="/">Prompts</link>
-        <link to="/">Negocios</link>
-        <link to="/">Aulas</link>
+        <Link to="/">Home</Link>
+        <Link to="/prompts">Prompts</Link>
+        <Link to="/negocios">Negocios</Link>
+        <Link to="/aulas">Aulas</Link>
       </div>
-      <routes>
-        <Route path="/">
-        <Home/>
-        </Route>
-         <Route path="prompts">
-          <Prompts/>
-        </Route>
-         <Route path="negocios">
-          <Negocios/>
-        </Route>
-         <Route path="aulas">
-          <Aulas/>
-        </Route>
-      </routes>
+      <Container customClass="min-height">
+      <Routes>
+        
+          <Route path="/" element={<Home/>}/>
+          <Route path="/prompts" element={<Prompts/>}/>
+          <Route path="/negocios" element={<Negocios/>}/>
+          <Route path="/aulas" element={<Aulas/>}/>
+          
+      </Routes>
+      </Container>
       <p>Footer</p>
     </Router>
   );
